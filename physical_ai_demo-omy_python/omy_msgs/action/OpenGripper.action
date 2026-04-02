@@ -1,0 +1,7 @@
+float32 width_mm
+---
+bool success
+int32 error_code
+string message
+---
+float32 progress

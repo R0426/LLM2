@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+<robot name="omy_f3m_dual" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="use_sim" default="false"/>
+
+  <xacro:include filename="omy_f3m_arm.urdf.xacro"/>
+  <xacro:include filename="rh_p12_rn_a.urdf.xacro"/>
+
+  <!-- 공통 베이스 -->
+  <link name="world"/>
+
+  <!-- Arms -->
+  <xacro:omy_f3m prefix="left_"/>
+  <xacro:omy_f3m prefix="right_"/>
+
+  <!-- Grippers (★ 추가) -->
+  <xacro:rh_p12_rn_a prefix="left_"/>
+  <xacro:rh_p12_rn_a prefix="right_"/>
+
+  <!-- world -> arm root -->
+  <joint name="world_to_left_link0" type="fixed">
+    <parent link="world"/>
+    <child link="left_link0"/>
+    <origin xyz="-0.4375 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="world_to_right_link0" type="fixed">
+    <parent link="world"/>
+    <child link="right_link0"/>
+    <origin xyz="0.4375 0 0" rpy="0 0 3.141592653589793"/>
+  </joint>
+
+  <joint name="left_gripper_fixed" type="fixed">
+    <origin xyz="0 -0.006 0" rpy="1.57 -1.57 0"/>
+    <parent link="left_end_effector_flange_link"/>
+    <axis xyz="0 0 0"/>
+    <child link="left_rh_p12_rn_base"/>
+  </joint>
+  
+  <joint name="left_end_effector_joint" type="fixed">
+    <parent link="left_end_effector_flange_link"/>
+    <child link="left_end_effector_link"/>
+    <origin xyz="0 -0.141 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="left_end_effector_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.01 0.01 0.01" />
+      </geometry>
+      <material name="red">
+        <color rgba="1.0 0.0 0.0 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <link name="left_camera_link">
+  </link>
+
+  <joint name="left_camera_fixed" type="fixed">
+    <origin xyz="0 0.03 0.07" rpy="0 0 -1.57079632679"/>
+    <parent link="left_end_effector_flange_link"/>
+    <child link="left_camera_link"/>
+  </joint>
+
+  <link name="left_camera_color_optical_frame"/>
+  <joint name="left_camera_optical_fixed" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.57079632679 0 -1.57079632679"/>
+    <parent link="left_camera_link"/>
+    <child link="left_camera_color_optical_frame"/>
+  </joint>
+
+  <joint name="right_gripper_fixed" type="fixed">
+    <origin xyz="0 -0.006 0" rpy="1.57 -1.57 0"/>
+    <parent link="right_end_effector_flange_link"/>
+    <axis xyz="0 0 0"/>
+    <child link="right_rh_p12_rn_base"/>
+  </joint>
+
+  <joint name="right_end_effector_joint" type="fixed">
+    <parent link="right_end_effector_flange_link"/>
+    <child link="right_end_effector_link"/>
+    <origin xyz="0 -0.141 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="right_end_effector_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.01 0.01 0.01" />
+      </geometry>
+      <material name="red">
+        <color rgba="1.0 0.0 0.0 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <link name="right_camera_link">
+  </link>
+
+  <joint name="right_camera_fixed" type="fixed">
+    <origin xyz="0.00 0.03 0.072" rpy="0 0 -1.57079632679"/>
+    <parent link="right_end_effector_flange_link"/>
+    <child link="right_camera_link"/>
+  </joint>
+
+  <link name="right_camera_color_optical_frame"/>
+  <joint name="right_camera_optical_fixed" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.57079632679 0 -1.57079632679"/>
+    <parent link="right_camera_link"/>
+    <child link="right_camera_color_optical_frame"/>
+  </joint>
+
+
+
+  <!-- ros2_control include & systems -->
+  <xacro:include filename="$(find open_manipulator_description)/ros2_control/omy_f3m_position.ros2_control.xacro"/>
+  <xacro:include filename="$(find open_manipulator_description)/ros2_control/omy_f3m_end_unit.ros2_control.xacro"/>
+
+  <xacro:omy_f3m_system name="left_omy_f3m_system" prefix="left_" port_name="/dev/ttyLEFT_ARM"/>
+  <xacro:omy_f3m_end_unit_system name="left_omy_f3m_end_unit" prefix="left_" port_name="/dev/ttyLEFT_END"/>
+
+  <xacro:omy_f3m_system name="right_omy_f3m_system" prefix="right_" port_name="/dev/ttyRIGHT_ARM"/>
+  <xacro:omy_f3m_end_unit_system name="right_omy_f3m_end_unit" prefix="right_" port_name="/dev/ttyRIGHT_END"/>
+</robot>

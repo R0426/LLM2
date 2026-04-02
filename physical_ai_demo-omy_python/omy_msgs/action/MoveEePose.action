@@ -1,0 +1,9 @@
+geometry_msgs/PoseStamped target
+uint8 speed_level
+float32 planning_time_s
+---
+bool success
+int32 error_code
+string message
+---
+float32 progress

@@ -1,0 +1,7 @@
+uint8 force_level
+---
+bool success
+int32 error_code
+string message
+---
+float32 progress

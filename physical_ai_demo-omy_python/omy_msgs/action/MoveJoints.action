@@ -1,0 +1,16 @@
+# Goal: joint-space target
+string[] joint_names
+float64[] joint_positions
+int32 speed_level        # 1=slow, 2=mid, 3=fast (사용처에서 매핑)
+float64 planning_time_s
+
+---
+# Result
+bool success
+string message
+
+---
+# Feedback (optional)
+float32 progress
+string status
+

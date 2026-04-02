@@ -1,0 +1,11 @@
+string target_class
+float32 timeout_s
+int32 iteration_override
+string objects_json   
+---
+bool ok
+string message
+float32 confidence
+int32[4] bbox_xyxy
+geometry_msgs/PoseStamped pose_cam
+geometry_msgs/PoseStamped pose_base

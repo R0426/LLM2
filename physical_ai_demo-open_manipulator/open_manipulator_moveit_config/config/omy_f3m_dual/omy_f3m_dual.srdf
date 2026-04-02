@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="omy_f3m_dual">
+
+  <!-- =========================
+       GROUPS
+  ========================== -->
+
+  <!-- Left -->
+  <group name="left_arm">
+    <joint name="left_joint1"/>
+    <joint name="left_joint2"/>
+    <joint name="left_joint3"/>
+    <joint name="left_joint4"/>
+    <joint name="left_joint5"/>
+    <joint name="left_joint6"/>
+    <joint name="left_end_effector_joint"/>
+  </group>
+
+  <group name="left_gripper">
+    <joint name="left_rh_r1_joint"/>
+    <!-- URDF에 실제 joint로 존재할 때만 사용
+    <passive_joint name="left_rh_r2"/>
+    <passive_joint name="left_rh_l1"/>
+    <passive_joint name="left_rh_l2"/>
+    -->
+  </group>
+
+  <!-- Right -->
+  <group name="right_arm">
+    <joint name="right_joint1"/>
+    <joint name="right_joint2"/>
+    <joint name="right_joint3"/>
+    <joint name="right_joint4"/>
+    <joint name="right_joint5"/>
+    <joint name="right_joint6"/>
+    <joint name="right_end_effector_joint"/>
+  </group>
+
+  <group name="right_gripper">
+    <joint name="right_rh_r1_joint"/>
+    <!-- URDF에 실제 joint로 존재할 때만 사용
+    <passive_joint name="right_rh_r2"/>
+    <passive_joint name="right_rh_l1"/>
+    <passive_joint name="right_rh_l2"/>
+    -->
+  </group>
+
+  <!-- Both -->
+  <!-- <group name="both_arms">
+    <subgroup name="left_arm"/>
+    <subgroup name="right_arm"/>
+  </group> -->
+
+  <!-- =========================
+       GROUP STATES
+  ========================== -->
+
+  <!-- Left arm states -->
+  <group_state name="left_init" group="left_arm">
+    <joint name="left_joint1" value="0"/>
+    <joint name="left_joint2" value="0"/>
+    <joint name="left_joint3" value="0"/>
+    <joint name="left_joint4" value="0"/>
+    <joint name="left_joint5" value="0"/>
+    <joint name="left_joint6" value="0"/>
+  </group_state>
+
+  <group_state name="left_home" group="left_arm">
+    <joint name="left_joint1" value="0"/>
+    <joint name="left_joint2" value="0"/>
+    <joint name="left_joint3" value="1.5707963267948966"/>
+    <joint name="left_joint4" value="-1.5707963267948966"/>
+    <joint name="left_joint5" value="1.5707963267948966"/>
+    <joint name="left_joint6" value="0"/>
+  </group_state>
+
+  <group_state name="left_open" group="left_gripper">
+    <joint name="left_rh_r1_joint" value="0"/>
+  </group_state>
+
+  <group_state name="left_close" group="left_gripper">
+    <joint name="left_rh_r1_joint" value="1.1"/>
+  </group_state>
+
+  <!-- Right arm states -->
+  <group_state name="right_init" group="right_arm">
+    <joint name="right_joint1" value="0"/>
+    <joint name="right_joint2" value="0"/>
+    <joint name="right_joint3" value="0"/>
+    <joint name="right_joint4" value="0"/>
+    <joint name="right_joint5" value="0"/>
+    <joint name="right_joint6" value="0"/>
+  </group_state>
+
+  <group_state name="right_home" group="right_arm">
+    <joint name="right_joint1" value="0"/>
+    <joint name="right_joint2" value="0"/>
+    <joint name="right_joint3" value="1.5707963267948966"/>
+    <joint name="right_joint4" value="-1.5707963267948966"/>
+    <joint name="right_joint5" value="1.5707963267948966"/>
+    <joint name="right_joint6" value="0"/>
+  </group_state>
+
+  <group_state name="right_open" group="right_gripper">
+    <joint name="right_rh_r1_joint" value="0"/>
+  </group_state>
+
+  <group_state name="right_close" group="right_gripper">
+    <joint name="right_rh_r1_joint" value="1.1"/>
+  </group_state>
+
+  <!-- =========================
+       END EFFECTORS
+       (parent_link는 URDF에 존재하는 링크명과 일치해야 함)
+  ========================== -->
+  <end_effector name="left_end_effector"
+                parent_link="left_end_effector_link"
+                group="left_arm"/>
+
+  <end_effector name="right_end_effector"
+                parent_link="right_end_effector_link"
+                group="right_arm"/>
+  <!-- =========================
+       DISABLE COLLISIONS
+       - 원본 SRDF를 left_/right_로 “동일 복제”
+       - left_* ↔ right_*는 disable 하지 않음(서로 충돌체크해야 함)
+  ========================== -->
+
+  <!-- ===== Left set (from original) ===== -->
+  <disable_collisions link1="left_end_effector_flange_link" link2="left_link4" reason="Never"/>
+  <disable_collisions link1="left_end_effector_flange_link" link2="left_link5" reason="Never"/>
+  <disable_collisions link1="left_end_effector_flange_link" link2="left_link6" reason="Adjacent"/>
+  <disable_collisions link1="left_end_effector_flange_link" link2="left_rh_p12_rn_base" reason="Adjacent"/>
+  <disable_collisions link1="left_end_effector_flange_link" link2="left_rh_p12_rn_l1" reason="Never"/>
+  <disable_collisions link1="left_end_effector_flange_link" link2="left_rh_p12_rn_l2" reason="Never"/>
+  <disable_collisions link1="left_end_effector_flange_link" link2="left_rh_p12_rn_r1" reason="Never"/>
+  <disable_collisions link1="left_end_effector_flange_link" link2="left_rh_p12_rn_r2" reason="Never"/>
+
+  <disable_collisions link1="left_link0" link2="left_link1" reason="Adjacent"/>
+  <disable_collisions link1="left_link1" link2="left_link2" reason="Adjacent"/>
+  <disable_collisions link1="left_link2" link2="left_link3" reason="Adjacent"/>
+  <disable_collisions link1="left_link3" link2="left_link4" reason="Adjacent"/>
+  <disable_collisions link1="left_link3" link2="left_link5" reason="Never"/>
+  <disable_collisions link1="left_link4" link2="left_link5" reason="Adjacent"/>
+
+  <disable_collisions link1="left_link4" link2="left_rh_p12_rn_base" reason="Never"/>
+  <disable_collisions link1="left_link4" link2="left_rh_p12_rn_l1" reason="Never"/>
+  <disable_collisions link1="left_link4" link2="left_rh_p12_rn_l2" reason="Never"/>
+  <disable_collisions link1="left_link4" link2="left_rh_p12_rn_r1" reason="Never"/>
+  <disable_collisions link1="left_link4" link2="left_rh_p12_rn_r2" reason="Never"/>
+
+  <disable_collisions link1="left_link5" link2="left_link6" reason="Adjacent"/>
+
+  <disable_collisions link1="left_link5" link2="left_rh_p12_rn_base" reason="Never"/>
+  <disable_collisions link1="left_link5" link2="left_rh_p12_rn_l1" reason="Never"/>
+  <disable_collisions link1="left_link5" link2="left_rh_p12_rn_l2" reason="Never"/>
+  <disable_collisions link1="left_link5" link2="left_rh_p12_rn_r1" reason="Never"/>
+  <disable_collisions link1="left_link5" link2="left_rh_p12_rn_r2" reason="Never"/>
+
+  <disable_collisions link1="left_link6" link2="left_rh_p12_rn_base" reason="Never"/>
+  <disable_collisions link1="left_link6" link2="left_rh_p12_rn_l1" reason="Never"/>
+  <disable_collisions link1="left_link6" link2="left_rh_p12_rn_l2" reason="Never"/>
+  <disable_collisions link1="left_link6" link2="left_rh_p12_rn_r1" reason="Never"/>
+  <disable_collisions link1="left_link6" link2="left_rh_p12_rn_r2" reason="Never"/>
+
+  <disable_collisions link1="left_rh_p12_rn_base" link2="left_rh_p12_rn_l1" reason="Adjacent"/>
+  <disable_collisions link1="left_rh_p12_rn_base" link2="left_rh_p12_rn_l2" reason="Never"/>
+  <disable_collisions link1="left_rh_p12_rn_base" link2="left_rh_p12_rn_r1" reason="Adjacent"/>
+  <disable_collisions link1="left_rh_p12_rn_base" link2="left_rh_p12_rn_r2" reason="Never"/>
+
+  <disable_collisions link1="left_rh_p12_rn_l1" link2="left_rh_p12_rn_l2" reason="Adjacent"/>
+  <disable_collisions link1="left_rh_p12_rn_l1" link2="left_rh_p12_rn_r1" reason="Never"/>
+  <disable_collisions link1="left_rh_p12_rn_l1" link2="left_rh_p12_rn_r2" reason="Never"/>
+
+  <disable_collisions link1="left_rh_p12_rn_l2" link2="left_rh_p12_rn_r1" reason="Never"/>
+  <disable_collisions link1="left_rh_p12_rn_l2" link2="left_rh_p12_rn_r2" reason="Never"/>
+
+  <disable_collisions link1="left_rh_p12_rn_r1" link2="left_rh_p12_rn_r2" reason="Adjacent"/>
+
+
+  <!-- ===== Right set (from original) ===== -->
+  <disable_collisions link1="right_end_effector_flange_link" link2="right_link4" reason="Never"/>
+  <disable_collisions link1="right_end_effector_flange_link" link2="right_link5" reason="Never"/>
+  <disable_collisions link1="right_end_effector_flange_link" link2="right_link6" reason="Adjacent"/>
+  <disable_collisions link1="right_end_effector_flange_link" link2="right_rh_p12_rn_base" reason="Adjacent"/>
+  <disable_collisions link1="right_end_effector_flange_link" link2="right_rh_p12_rn_l1" reason="Never"/>
+  <disable_collisions link1="right_end_effector_flange_link" link2="right_rh_p12_rn_l2" reason="Never"/>
+  <disable_collisions link1="right_end_effector_flange_link" link2="right_rh_p12_rn_r1" reason="Never"/>
+  <disable_collisions link1="right_end_effector_flange_link" link2="right_rh_p12_rn_r2" reason="Never"/>
+
+  <disable_collisions link1="right_link0" link2="right_link1" reason="Adjacent"/>
+  <disable_collisions link1="right_link1" link2="right_link2" reason="Adjacent"/>
+  <disable_collisions link1="right_link2" link2="right_link3" reason="Adjacent"/>
+  <disable_collisions link1="right_link3" link2="right_link4" reason="Adjacent"/>
+  <disable_collisions link1="right_link3" link2="right_link5" reason="Never"/>
+  <disable_collisions link1="right_link4" link2="right_link5" reason="Adjacent"/>
+
+  <disable_collisions link1="right_link4" link2="right_rh_p12_rn_base" reason="Never"/>
+  <disable_collisions link1="right_link4" link2="right_rh_p12_rn_l1" reason="Never"/>
+  <disable_collisions link1="right_link4" link2="right_rh_p12_rn_l2" reason="Never"/>
+  <disable_collisions link1="right_link4" link2="right_rh_p12_rn_r1" reason="Never"/>
+  <disable_collisions link1="right_link4" link2="right_rh_p12_rn_r2" reason="Never"/>
+
+  <disable_collisions link1="right_link5" link2="right_link6" reason="Adjacent"/>
+
+  <disable_collisions link1="right_link5" link2="right_rh_p12_rn_base" reason="Never"/>
+  <disable_collisions link1="right_link5" link2="right_rh_p12_rn_l1" reason="Never"/>
+  <disable_collisions link1="right_link5" link2="right_rh_p12_rn_l2" reason="Never"/>
+  <disable_collisions link1="right_link5" link2="right_rh_p12_rn_r1" reason="Never"/>
+  <disable_collisions link1="right_link5" link2="right_rh_p12_rn_r2" reason="Never"/>
+
+  <disable_collisions link1="right_link6" link2="right_rh_p12_rn_base" reason="Never"/>
+  <disable_collisions link1="right_link6" link2="right_rh_p12_rn_l1" reason="Never"/>
+  <disable_collisions link1="right_link6" link2="right_rh_p12_rn_l2" reason="Never"/>
+  <disable_collisions link1="right_link6" link2="right_rh_p12_rn_r1" reason="Never"/>
+  <disable_collisions link1="right_link6" link2="right_rh_p12_rn_r2" reason="Never"/>
+
+  <disable_collisions link1="right_rh_p12_rn_base" link2="right_rh_p12_rn_l1" reason="Adjacent"/>
+  <disable_collisions link1="right_rh_p12_rn_base" link2="right_rh_p12_rn_l2" reason="Never"/>
+  <disable_collisions link1="right_rh_p12_rn_base" link2="right_rh_p12_rn_r1" reason="Adjacent"/>
+  <disable_collisions link1="right_rh_p12_rn_base" link2="right_rh_p12_rn_r2" reason="Never"/>
+
+  <disable_collisions link1="right_rh_p12_rn_l1" link2="right_rh_p12_rn_l2" reason="Adjacent"/>
+  <disable_collisions link1="right_rh_p12_rn_l1" link2="right_rh_p12_rn_r1" reason="Never"/>
+  <disable_collisions link1="right_rh_p12_rn_l1" link2="right_rh_p12_rn_r2" reason="Never"/>
+
+  <disable_collisions link1="right_rh_p12_rn_l2" link2="right_rh_p12_rn_r1" reason="Never"/>
+  <disable_collisions link1="right_rh_p12_rn_l2" link2="right_rh_p12_rn_r2" reason="Never"/>
+
+  <disable_collisions link1="right_rh_p12_rn_r1" link2="right_rh_p12_rn_r2" reason="Adjacent"/>
+
+</robot>
